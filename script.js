@@ -269,18 +269,68 @@
   };
 
   /* ----------------------------------------------------------
-     6) KONTAKTFORMULAR (statisch, ohne Backend)
+     6) KONTAKTFORMULAR (Live via Supabase Backend)
   ---------------------------------------------------------- */
   const initContactForm = () => {
     const form = document.getElementById('contact-form');
-    const status = document.getElementById('form-status');
+    const statusDiv = document.getElementById('form-status');
+    const submitBtn = document.getElementById('submit-btn');
+    
     if (!form) return;
 
-    form.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const name = form.name.value.trim();
-      status.textContent = `Danke, ${name.split(' ')[0]}! Deine Nachricht ist bereit — bitte sende sie über den Mail-Link ab, da dieses Formular noch ohne Server läuft.`;
-      logToStitch('Kontaktformular-Interaktion erfasst');
+    // === SUPABASE CONFIGURATION ===
+    const SUPABASE_URL = "https://pubnuarjjccirzlbrtoz.supabase.co";
+    const SUPABASE_ANON_KEY = "sb_publishable_XIsoY_krS8ql5RGWMYtedQ_ZpbJ2Ucr";
+
+    // Supabase-Client initialisieren
+    const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault(); // Verhindert das Neuladen der Seite
+
+      // Input-Werte sauber auslesen
+      const nameVal = document.getElementById('name').value.trim();
+      const emailVal = document.getElementById('email').value.trim();
+      const messageVal = document.getElementById('message').value.trim();
+
+      // UI-Feedback: Button sperren und Zustand anzeigen
+      if (submitBtn) {
+        submitBtn.innerText = "Wird gesendet...";
+        submitBtn.disabled = true;
+      }
+
+      try {
+        // Daten in die Supabase-Tabelle 'contacts' einfügen
+        const { data, error } = await supabaseClient
+          .from('contacts')
+          .insert([{ name: nameVal, email: emailVal, message: messageVal }]);
+
+        if (error) throw error;
+
+        // Erfolg: Status anzeigen & Formular zurücksetzen
+        if (statusDiv) {
+          statusDiv.style.color = "#2ec4b6"; // Edles Premium-Grün
+          statusDiv.innerText = `✓ Danke ${nameVal.split(' ')[0]}! Deine Nachricht wurde sicher in der Datenbank gespeichert.`;
+        }
+        
+        form.reset(); // Formularfelder leeren
+        logToStitch('Kundenanfrage erfolgreich in PostgreSQL gespeichert');
+
+      } catch (error) {
+        // Fehlerbehandlung
+        console.error("Supabase Error:", error);
+        if (statusDiv) {
+          statusDiv.style.color = "#e71d36"; // Fehler-Rot
+          statusDiv.innerText = "Fehler beim Senden: " + error.message;
+        }
+        logToStitch('Datenbank-Verbindungsfehler beim Formular');
+      } finally {
+        // Button wieder freigeben
+        if (submitBtn) {
+          submitBtn.innerText = "Nachricht senden";
+          submitBtn.disabled = false;
+        }
+      }
     });
   };
 
