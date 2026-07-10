@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Enes Isik — Fullstack Web-Entwickler &amp; UI/UX Enthusiast</title>
+<meta name="description" content="Portfolio von Enes Isik, Fullstack Web-Entwickler aus Dortmund. Premium Web-Erlebnisse, animiert und durchdacht.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<canvas id="stardust" aria-hidden="true"></canvas>
+
+<div class="grain" aria-hidden="true"></div>
+
+<header class="site-header">
+  <a href="#top" class="brand">EI<span class="brand-dot">.</span></a>
+
+  <nav class="main-nav" aria-label="Hauptnavigation">
+    <a href="#ueber-mich">Über mich</a>
+    <a href="#projekte">Projekte</a>
+    <a href="#stitch">Stitch</a>
+    <a href="#kontakt">Kontakt</a>
+  </nav>
+
+  <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Zwischen Dark Mode und Light Mode wechseln" aria-pressed="false">
+    <span class="toggle-track">
+      <span class="toggle-icon toggle-icon--moon">
+        <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5Z"/></svg>
+      </span>
+      <span class="toggle-thumb"></span>
+      <span class="toggle-icon toggle-icon--sun">
+        <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.4M12 19.1v2.4M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M2.5 12h2.4M19.1 12h2.4M4.9 19.1l1.7-1.7M17.4 6.6l1.7-1.7"/></svg>
+      </span>
+    </span>
+  </button>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero" id="hero">
+    <div class="hero-inner">
+      <p class="eyebrow reveal-up" style="--d:0s">Portfolio &middot; Dortmund, Deutschland</p>
+      <h1 class="hero-name reveal-up" style="--d:.12s">Enes Isik</h1>
+      <p class="hero-title reveal-up" style="--d:.26s">Fullstack Web-Entwickler &amp; UI/UX Enthusiast</p>
+      <p class="hero-lede reveal-up" style="--d:.38s">Ich verbinde sauberen Code mit Design, das sich anfühlt wie es aussieht &mdash; ruhig, präzise, mit Charakter.</p>
+
+      <div class="hero-actions reveal-up" style="--d:.5s">
+        <a href="#projekte" class="btn btn--primary">Projekte ansehen</a>
+        <a href="mailto:enesisik@icloud.com" class="btn btn--ghost">Kontakt aufnehmen</a>
+      </div>
+    </div>
+
+    <a class="scroll-cue" href="#ueber-mich" aria-label="Nach unten scrollen">
+      <span class="scroll-cue-line"></span>
+    </a>
+  </section>
+
+  <!-- ÜBER MICH -->
+  <section class="section" id="ueber-mich">
+    <div class="section-inner about-grid">
+
+      <div class="about-text reveal" data-reveal="left">
+        <p class="section-eyebrow">01 &mdash; Über mich</p>
+        <h2 class="section-title">Handwerk trifft Ästhetik.</h2>
+        <p class="about-body">
+          Ich bin ein leidenschaftlicher Entwickler, der sauberen Code mit herausragendem Design verbindet.
+          Ich liebe es, interaktive und animierte Web-Erlebnisse zu erschaffen.
+        </p>
+        <div class="about-meta">
+          <div class="meta-item">
+            <span class="meta-label">Standort</span>
+            <span class="meta-value">Dortmund, Deutschland</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">E-Mail</span>
+            <a class="meta-value meta-link" href="mailto:enesisik@icloud.com">enesisik@icloud.com</a>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">GitHub</span>
+            <a class="meta-value meta-link" href="https://github.com/Enes-Isik1" target="_blank" rel="noopener">github.com/Enes-Isik1</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="about-skills reveal" data-reveal="right">
+        <div class="skill-group">
+          <p class="skill-group-label">Frontend</p>
+          <ul class="badge-list">
+            <li class="badge">HTML5</li>
+            <li class="badge">CSS3</li>
+            <li class="badge">JavaScript (ES6+)</li>
+            <li class="badge">TypeScript</li>
+            <li class="badge">Tailwind CSS</li>
+            <li class="badge">React</li>
+          </ul>
+        </div>
+        <div class="skill-group">
+          <p class="skill-group-label">Backend</p>
+          <ul class="badge-list">
+            <li class="badge">Node.js</li>
+            <li class="badge">Express</li>
+            <li class="badge">Bun</li>
+          </ul>
+        </div>
+        <div class="skill-group">
+          <p class="skill-group-label">Tools &amp; MCPs</p>
+          <ul class="badge-list">
+            <li class="badge">Git</li>
+            <li class="badge">VS Code</li>
+            <li class="badge badge--accent">UI/UX Pro Max</li>
+            <li class="badge badge--accent">Stitch</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- PROJEKTE -->
+  <section class="section" id="projekte">
+    <div class="section-inner">
+      <p class="section-eyebrow center">02 &mdash; Projekte</p>
+      <h2 class="section-title center">Ausgewählte Arbeiten</h2>
+
+      <div class="project-grid">
+
+        <article class="card project-card reveal" data-reveal="left" data-tilt>
+          <div class="card-glow" aria-hidden="true"></div>
+          <div class="card-inner">
+            <p class="project-index">01</p>
+            <h3 class="project-title">Lumière Beauty</h3>
+            <p class="project-sub">Demo-Kosmetik-Studio</p>
+            <p class="project-desc">Eine exklusive Web-App für ein Premium-Kosmetikstudio. Fokus auf puristischer Ästhetik, flüssigen Übergängen und einem integrierten, interaktiven Buchungs- und Preissystem.</p>
+            <div class="project-tags">
+              <span>Glassmorphism</span><span>Booking-UI</span><span>Motion</span>
+            </div>
+            <a class="project-link" href="https://enes-isik1.github.io/lumiere-beauty/" target="_blank" rel="noopener">
+              Live ansehen <span class="arrow">&rarr;</span>
+            </a>
+          </div>
+        </article>
+
+        <article class="card project-card reveal" data-reveal="up" data-tilt>
+          <div class="card-glow" aria-hidden="true"></div>
+          <div class="card-inner">
+            <p class="project-index">02</p>
+            <h3 class="project-title">Hausarztpraxis Hartmann</h3>
+            <p class="project-sub">Demo-Hausarzt</p>
+            <p class="project-desc">Eine moderne, barrierefreie und hochperformante Landingpage für eine Arztpraxis. Inklusive Online-Terminbuchungstool und optimierter UX für maximale Zugänglichkeit. Erstellt mit TypeScript und Node.js.</p>
+            <div class="project-tags">
+              <span>TypeScript</span><span>Node.js</span><span>Accessibility</span>
+            </div>
+            <a class="project-link" href="https://enes-isik1.github.io/Hausarzt-Hartmann-Demo-/" target="_blank" rel="noopener">
+              Live ansehen <span class="arrow">&rarr;</span>
+            </a>
+          </div>
+        </article>
+
+        <article class="card project-card reveal" data-reveal="right" data-tilt>
+          <div class="card-glow" aria-hidden="true"></div>
+          <div class="card-inner">
+            <p class="project-index">03</p>
+            <h3 class="project-title">Ristorante Italiano</h3>
+            <p class="project-sub">Demo-Italian-Restaurant</p>
+            <p class="project-desc">Eine stimmungsvolle und responsive Web-App für ein italienisches Restaurant. Mit animierter, interaktiver Speisekarte und einem eleganten Tisch-Reservierungssystem via React und Tailwind CSS.</p>
+            <div class="project-tags">
+              <span>React</span><span>Tailwind CSS</span><span>Reservierung</span>
+            </div>
+            <a class="project-link" href="https://enes-isik1.github.io/Demo-Italian-Restaurant/" target="_blank" rel="noopener">
+              Live ansehen <span class="arrow">&rarr;</span>
+            </a>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- STITCH DESIGN-INTELLIGENCE -->
+  <section class="section" id="stitch">
+    <div class="section-inner">
+      <p class="section-eyebrow center">03 &mdash; Design-Intelligenz</p>
+      <h2 class="section-title center">Stitch Live-Interface</h2>
+      <p class="stitch-intro reveal" data-reveal="up">
+        Eine visuelle Simulation, wie das MCP-Tool <strong>Stitch</strong> im Hintergrund Designdaten
+        aggregiert und wie <strong>UI/UX Pro Max</strong> die Parameter dieser Seite in Echtzeit auswertet,
+        um das Erlebnis fortlaufend zu optimieren.
+      </p>
+
+      <div class="stitch-dashboard reveal" data-reveal="up">
+        <div class="stitch-header">
+          <span class="stitch-status">
+            <span class="status-dot"></span> Stitch aktiv &middot; wertet Designtoken aus
+          </span>
+          <span class="stitch-clock" id="stitch-clock">00:00:00</span>
+        </div>
+
+        <div class="stitch-grid">
+          <div class="stitch-metric">
+            <p class="metric-label">Kontrastverhältnis (WCAG)</p>
+            <p class="metric-value"><span id="metric-contrast">7.20</span><span class="metric-unit">:1</span></p>
+            <div class="metric-bar"><span id="bar-contrast"></span></div>
+          </div>
+
+          <div class="stitch-metric">
+            <p class="metric-label">Farbharmonie-Score</p>
+            <p class="metric-value"><span id="metric-harmony">94</span><span class="metric-unit">%</span></p>
+            <div class="metric-bar"><span id="bar-harmony"></span></div>
+          </div>
+
+          <div class="stitch-metric">
+            <p class="metric-label">Motion-Performance</p>
+            <p class="metric-value"><span id="metric-fps">60</span><span class="metric-unit"> fps</span></p>
+            <div class="metric-bar"><span id="bar-fps"></span></div>
+          </div>
+
+          <div class="stitch-metric stitch-metric--trend">
+            <p class="metric-label">Aktueller Trend-Farbton</p>
+            <div class="trend-row">
+              <span class="trend-swatch" id="trend-swatch"></span>
+              <span class="metric-value metric-value--small" id="trend-hex">#C9A15E</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="stitch-log" id="stitch-log" aria-live="polite">
+          <p><span class="log-time">[00:00:00]</span> Designsystem initialisiert &middot; Anthrazit/Platin geladen</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- KONTAKT -->
+  <section class="section" id="kontakt">
+    <div class="section-inner contact-grid">
+      <div class="contact-intro reveal" data-reveal="left">
+        <p class="section-eyebrow">04 &mdash; Kontakt</p>
+        <h2 class="section-title">Lass uns sprechen.</h2>
+        <p class="about-body">
+          Ob neues Projekt oder einfach ein Austausch über Design &amp; Code &mdash; schreib mir gerne.
+        </p>
+        <div class="contact-direct">
+          <a class="contact-pill" href="mailto:enesisik@icloud.com">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 6h18v12H3z"/><path d="m3 7 9 6 9-6"/></svg>
+            enesisik@icloud.com
+          </a>
+          <a class="contact-pill" href="https://github.com/Enes-Isik1" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.6 3.2 5.5 3.5 5.5 3.5a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.9c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg>
+            Enes-Isik1
+          </a>
+        </div>
+      </div>
+
+      <form class="contact-form reveal" data-reveal="right" id="contact-form">
+        <div class="field">
+          <label for="name">Name</label>
+          <input type="text" id="name" name="name" placeholder="Dein Name" required>
+        </div>
+        <div class="field">
+          <label for="email">E-Mail</label>
+          <input type="email" id="email" name="email" placeholder="deine@email.de" required>
+        </div>
+        <div class="field">
+          <label for="message">Nachricht</label>
+          <textarea id="message" name="message" rows="4" placeholder="Worum geht's?" required></textarea>
+        </div>
+        <button type="submit" class="btn btn--primary btn--full">Nachricht senden</button>
+        <p class="form-status" id="form-status" role="status"></p>
+      </form>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="section-inner footer-inner">
+    <p>&copy; <span id="year"></span> Enes Isik &mdash; Gestaltet &amp; entwickelt mit Sorgfalt in Dortmund.</p>
+    <div class="footer-links">
+      <a href="mailto:enesisik@icloud.com">E-Mail</a>
+      <a href="https://github.com/Enes-Isik1" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
