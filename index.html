@@ -258,20 +258,22 @@
         </div>
       </div>
 
+      <!-- Das Formular bleibt optisch exakt gleich, wir entfernen nur name="" Attribute, da wir die IDs in JS nutzen -->
       <form class="contact-form reveal" data-reveal="right" id="contact-form">
         <div class="field">
           <label for="name">Name</label>
-          <input type="text" id="name" name="name" placeholder="Dein Name" required>
+          <input type="text" id="name" placeholder="Dein Name" required>
         </div>
         <div class="field">
           <label for="email">E-Mail</label>
-          <input type="email" id="email" name="email" placeholder="deine@email.de" required>
+          <input type="email" id="email" placeholder="deine@email.de" required>
         </div>
         <div class="field">
           <label for="message">Nachricht</label>
-          <textarea id="message" name="message" rows="4" placeholder="Worum geht's?" required></textarea>
+          <textarea id="message" rows="4" placeholder="Worum geht's?" required></textarea>
         </div>
-        <button type="submit" class="btn btn--primary btn--full">Nachricht senden</button>
+        <!-- Hier verpassen wir dem Button eine ID, damit wir ihn im Skript steuern können -->
+        <button type="submit" class="btn btn--primary btn--full" id="submit-btn">Nachricht senden</button>
         <p class="form-status" id="form-status" role="status"></p>
       </form>
     </div>
